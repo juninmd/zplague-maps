@@ -1,9 +1,9 @@
-gfx/env/Foggy_SunSbk.tga
-gfx/env/Foggy_SunSdn.tga
-gfx/env/Foggy_SunSft.tga
-gfx/env/Foggy_SunSlf.tga
-gfx/env/Foggy_SunSrt.tga
-gfx/env/Foggy_SunSup.tga
+gfx/env/foggy_sunsbk.tga
+gfx/env/foggy_sunsdn.tga
+gfx/env/foggy_sunsft.tga
+gfx/env/foggy_sunslf.tga
+gfx/env/foggy_sunsrt.tga
+gfx/env/foggy_sunsup.tga
 overviews/zm_ls_construct.bmp
 overviews/zm_ls_construct.txt
 sound/zm_construct/dronemachine1.wav

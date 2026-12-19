@@ -4,7 +4,7 @@ gfx/env/ed_rushft.tga
 gfx/env/ed_rushlf.tga
 gfx/env/ed_rushrt.tga
 gfx/env/ed_rushup.tga
-sound/ambience/alienL.wav
+sound/ambience/alienl.wav
 sound/ambience/bastturbine.wav
 sound/ambience/cargo_hold2.wav
 sound/ambience/citadel_drone_loop4.wav

@@ -23,7 +23,7 @@ sprites/enter1.spr
 sprites/fexplo.spr
 sprites/glow01.spr
 sprites/laserbeam.spr
-sprites/RoomsMap/SmokePipe.spr
-sprites/RoomsMap/SmokePuff.spr
+sprites/roomsmap/smokepipe.spr
+sprites/roomsmap/smokepuff.spr
 sprites/smokepuff.spr
 sprites/tele1.spr

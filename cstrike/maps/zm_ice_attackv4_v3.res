@@ -42,8 +42,8 @@ models/chirstmas_ice4/snowmanwori12.mdl
 models/chirstmas_ice4/snowtree.mdl
 models/chirstmas_ice4/stolohranyw.mdl
 models/chirstmas_ice4/stolohranyw2.mdl
-models/chirstmas_ice4/TreeFreezWoridor1.mdl
-models/chirstmas_ice4/TV_plasma.mdl
+models/chirstmas_ice4/treefreezworidor1.mdl
+models/chirstmas_ice4/tv_plasma.mdl
 models/player/future/arctic/arctic.mdl
 models/player/future/terror/terror.mdl
 sound/ambience/33_game_over1.wav
