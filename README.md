@@ -18,6 +18,7 @@ The pack contains **226 `.bsp` files**: 223 maps under `cstrike/maps/` and 3 mor
 | Map resources | 92 `.res` | `cstrike/maps/` |
 | Bot navigation | 7 `.nav` | `cstrike/maps/` |
 | Map text files | 68 `.txt` | `cstrike/maps/` |
+| Map configs | 1 `.cfg` | `cstrike/maps/` |
 | Map props and sounds | 119 `.mdl`, 40 `.wav`, 5 `.spr` | `cstrike/maps/` |
 | WADs | 19 `.wad` | `cstrike/` |
 | Models | 315 files | `cstrike/models/` |
@@ -119,13 +120,13 @@ The live tree is dominated by `zm_` maps. The rest are escape, arena, boss and c
 
 </details>
 
-### The three extra `.bsp` files
+### Extra `.bsp` files and archives
 
-`meus_plugins_organizados/07-Resources/maps/` contains archived map packages:
+`meus_plugins_organizados/07-Resources/maps/` contains five `.rar` archives and extracted copies of three of them:
 
-- `vip_truck32.bsp` and `zp_zplague_ice.bsp` are duplicates of maps already present in `cstrike/maps/`.
+- `vip_truck32.bsp` and `zp_zplague_ice.bsp` are extracted duplicates of maps already present in `cstrike/maps/` (the files are byte-identical).
 - `zm_evento_galinhazplague.bsp` exists only in the archive folder, inside `zm_evento_galinhazplaguee/maps/`, together with three WADs and a `.pts` file.
-- `zm_fun_world_zplague.rar` and `zp_zplague_nw_final.rar` are archives that were not extracted in the repository.
+- `zm_fun_world_zplague.rar` and `zp_zplague_nw_final.rar` are the two archives that were not extracted in the repository.
 
 ## Content ownership and licensing
 
@@ -157,20 +158,19 @@ The repository's role is to keep a working server pack together, not to claim au
 - **Radar coverage is partial.** Only 28 overview images are present for 223 maps.
 - **Bot navigation is partial.** Only 7 maps include a `.nav` file.
 - **Case matters.** The pack has mixed-case filenames such as `Zm_Ice_Abyss.bsp`, `Zs_Angra_Nest.bsp`, `zm_LUZ.bsp` and `zm_G1_city.bsp`. A Linux server with a case-sensitive filesystem needs the exact names.
-- **The archive folder is not a clean source tree.** It contains `.rar` files alongside extracted copies, and two archives were not extracted.
+- **The archive folder is not a clean source tree.** It contains five `.rar` archives alongside extracted copies, and two of the archives were not extracted.
 - **No server configuration is included.** There is no map cycle, no Zombie Plague config and no plugin list.
 - **`backlog.md` is a research snapshot, not a guarantee.** It lists popular maps that are still missing, such as `zm_foda`, `zm_fdust2x2` and `zm_zero_blood`, based on server rankings consulted on 2026-10-21. Download links for those maps were not verified.
 
 ## Repository automation
 
-There is no build or map compile step. CI only calls the shared reusable workflows from `juninmd/base-actions`:
+There is no build or map compile step. Dependabot is disabled, and CI uses the shared reusable workflows from `juninmd/base-actions`:
 
 | Workflow | Trigger |
 |---|---|
 | `validate.yml` | Pull request and push to `master` |
 | `sast.yml` | Push to `main` or `master`, and manual dispatch; Semgrep findings are report-only |
 | `security.yml` | Push to `master`, weekly schedule, and manual dispatch |
-| `dependabot-auto-merge.yml` | Dependabot pull requests, merged when all checks pass |
 
 ## Related
 
