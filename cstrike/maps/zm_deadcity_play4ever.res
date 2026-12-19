@@ -42,7 +42,7 @@ models/vanguard/maps/carro_destruido3.mdl
 models/vanguard/maps/carro_destruido1.mdl
 models/vanguard/maps/caminhao1.mdl
 models/play4ever_maps/props/detalhe_1.mdl
-models/play4ever_maps/props/Light1.mdl
+models/play4ever_maps/props/light1.mdl
 models/play4ever_maps/props/carro5.mdl
 models/play4ever_maps/props/carro_policia1.mdl
 

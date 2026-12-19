@@ -17,5 +17,5 @@ gfx/env/havlf.tga
 gfx/env/havrt.tga
 gfx/env/havft.tga
 gfx/env/havbk.tga
-models/arbol3.mdl
+models/Arbol3.mdl
 models/policia2.mdl
