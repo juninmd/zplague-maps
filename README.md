@@ -164,13 +164,16 @@ The repository's role is to keep a working server pack together, not to claim au
 
 ## Repository automation
 
-There is no build or map compile step. Dependabot is disabled, and CI uses the shared reusable workflows from `juninmd/base-actions`:
+There is no build or map compile step. Dependabot is disabled, and CI uses the shared reusable workflows from `juninmd/base-actions` referenced by `@main`. Every workflow declares explicit read-only `permissions:`, and the PR validation workflow cancels superseded runs via `concurrency`; no third-party actions are used directly.
 
-| Workflow | Trigger |
-|---|---|
-| `validate.yml` | Pull request and push to `master` |
-| `sast.yml` | Push to `main` or `master`, and manual dispatch; Semgrep findings are report-only |
-| `security.yml` | Push to `master`, weekly schedule, and manual dispatch |
+| Workflow | Guardrail | Trigger |
+|---|---|---|
+| `validate.yml` | `reusable-validate.yml` — PR validation and secret scan of the PR range | Pull request and push to `master` |
+| `sast.yml` | `reusable-sast.yml` — filesystem secrets, Trivy, Semgrep (report-only) and zizmor | Push to `main` or `master`, and manual dispatch |
+| `security.yml` | `reusable-security-scan.yml` — full git history scan with Gitleaks and TruffleHog | Push to `master`, weekly schedule, and manual dispatch |
+| `comments-scan.yml` | `reusable-comments-scan.yml` — secrets in issues, pull requests, reviews and comments | Issue/PR comments and reviews, and manual dispatch |
+
+Release Drafter is not enabled because this repository does not publish releases.
 
 ## Related
 
