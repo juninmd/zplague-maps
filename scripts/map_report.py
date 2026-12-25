@@ -45,6 +45,7 @@ class MapInfo:
     radar: bool = False
     files: list[str] = field(default_factory=list)  # custom models, sprites and sounds that are not in the pack
     misplaced: dict[str, str] = field(default_factory=dict)  # wanted path -> where the pack has it, loose in maps/
+    other_case: dict[str, str] = field(default_factory=dict)  # wanted path -> same path in the pack, other letter case
     game_files: list[str] = field(default_factory=list)  # not in the pack, but in a folder the base game uses
     wads: list[str] = field(default_factory=list)  # custom WADs that are not in the pack
     textures: int = 0  # textures found neither inside the map nor in the pack's WADs
@@ -100,6 +101,8 @@ def read_wad(data: bytes) -> set[str]:
 def asset_path(value: str) -> str | None:
     """Turn an entity value into a path relative to cstrike/, or None when it is not a model, sprite or sound."""
     path = re.sub(r"/+", "/", value.strip().replace("\\", "/")).lstrip("/")
+    if ".." in path.split("/"):  # --fix writes to this path, so a hostile map must not point outside the pack
+        return None
     if path.lower().endswith((".mdl", ".spr")):
         return path
     if path.lower().endswith(".wav"):
@@ -116,7 +119,7 @@ def from_game(path: str) -> bool:
 
 
 def scan(cstrike: Path) -> list[MapInfo]:
-    shipped = {p.relative_to(cstrike).as_posix().lower() for p in cstrike.rglob("*") if p.is_file()}
+    shipped = {p.relative_to(cstrike).as_posix().lower(): p.relative_to(cstrike).as_posix() for p in cstrike.rglob("*") if p.is_file()}
     loose = {p.name.lower(): p.relative_to(cstrike).as_posix() for p in (cstrike / "maps").iterdir() if asset_path(p.name)}
     wads = {p.stem.lower(): read_wad(p.read_bytes()) for p in cstrike.glob("*.wad")}
     pack_textures = set().union(*wads.values()) if wads else set()
@@ -139,7 +142,8 @@ def scan(cstrike: Path) -> list[MapInfo]:
                 info.wads = sorted(w for w in listed - GAME_WADS - wads.keys() if w.isprintable())
             elif asset := asset_path(value):
                 needed.setdefault(asset.lower(), asset)
-        for asset in (needed[key] for key in sorted(needed.keys() - shipped)):
+        info.other_case = {needed[k]: shipped[k] for k in sorted(needed.keys() & shipped.keys()) if needed[k] != shipped[k]}
+        for asset in (needed[key] for key in sorted(needed.keys() - shipped.keys())):
             if from_game(asset):
                 info.game_files.append(asset)
             elif source := loose.get(asset.rsplit("/", 1)[-1].lower()):
@@ -185,6 +189,11 @@ def render(maps: list[MapInfo]) -> str:
         if m.files:
             lines += [f"<details><summary><code>{m.name}</code>: {len(m.files)}</summary>", ""]
             lines += [f"- `{f}`" for f in m.files] + ["", "</details>"]
+    lines += ["", "## Different letter case", ""]
+    lines += ["The pack has these files, but the map writes the path with other capital letters. It makes no difference on"]
+    lines += ["Windows. On a Linux server or FastDL host, check that they load. They do not count as missing above.", ""]
+    lines += ["| Map | The map asks for | The pack has |", "|---|---|---|"]
+    lines += [f"| `{m.name}` | `{want}` | `{have}` |" for m in maps for want, have in m.other_case.items()]
     return "\n".join(lines) + "\n"
 
 
@@ -192,6 +201,7 @@ def describe(m: MapInfo) -> str:
     out = [f"{m.name}: {m.size / 1e6:.1f} MB, {m.ct} CT / {m.t} T spawns"]
     out += [f"  missing file  {f}" for f in m.files]
     out += [f"  misplaced     {want}  (the pack has {have})" for want, have in m.misplaced.items()]
+    out += [f"  other case    {want}  (the pack has {have})" for want, have in m.other_case.items()]
     if m.wad_status != "ok":
         out += [f"  WAD {m.wad_status}   {w}.wad ({m.textures} textures not in the pack)" for w in m.wads]
     out += [f"  from the game? {f}" for f in m.game_files]
@@ -247,6 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(maps)} maps, {sum(m.complete for m in maps)} with every custom file in place")
     print(f"{sum(bool(m.files) for m in maps)} miss models, sprites or sounds ({len({f for m in maps for f in m.files})} files)")
     print(f"{sum(bool(m.misplaced) for m in maps)} have files in the wrong folder ({len({f for m in maps for f in m.misplaced})} files)")
+    print(f"{sum(bool(m.other_case) for m in maps)} write a path with other capital letters ({len({f for m in maps for f in m.other_case})} files)")
     print(f"{sum(m.wad_status == 'missing' for m in maps)} miss a WAD, {sum(m.wad_status == 'check' for m in maps)} to check")
     print("\nMost incomplete (missing + misplaced):")
     for m in broken[:12]:

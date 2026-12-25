@@ -80,6 +80,15 @@ class MapReportTest(unittest.TestCase):
         self.assertEqual(m.misplaced, {"models/pack/Loose.mdl": "maps/loose.mdl"})
         self.assertEqual(m.game_files, ["models/player/gsg9/gsg9.mdl"])
 
+    def test_tells_when_only_the_letter_case_differs(self):
+        self.assertEqual(self.demo().other_case, {"models/pack/tree.mdl": "models/pack/Tree.mdl"})
+        self.assertIn("other case    models/pack/tree.mdl", self.run_cli("--map", "zm_demo")[1])
+
+    def test_fix_never_writes_outside_the_pack(self):
+        self.put("maps/zm_Demo.bsp", bsp(ENTITIES.replace("models/pack/Loose.mdl", "models/../../../Loose.mdl"), {}))
+        self.assertIn("copied 0 file(s)", self.run_cli("--fix")[1])
+        self.assertFalse((self.root.parent / "Loose.mdl").exists())
+
     def test_wad_is_only_reported_while_textures_are_unresolved(self):
         self.assertEqual((self.demo().wad_status, self.demo().wads), ("check", ["custom"]))
         self.put("maps/zm_Demo.bsp", bsp(ENTITIES.replace("halflife", "other"), {"outside": False}))
