@@ -141,15 +141,19 @@ The repository's role is to keep a working server pack together, not to claim au
 
 ## Screenshots
 
-> [!NOTE]
-> **Illustrative mockups.** The screens below were rendered from HTML with fictitious data (Playwright). They are not captures of a real installation.
+Every picture below comes from files in this pack. The green background of the radar files was replaced by dark gray.
+
+**The 28 maps with a radar image** (`cstrike/overviews/`)
 
 <p align="center">
-  <img src="docs/readme/pack.png" alt="Content pack — illustrative mockup with fictitious data" width="100%">
-  <br>
-  <sub>Content pack — fictitious data.</sub>
+  <img src="docs/readme/radars.jpg" alt="Radar images of 28 maps, from bio_beach to zm_zombattack_new" width="100%">
 </p>
 
+**The 33 skyboxes** (`cstrike/gfx/env/`), front face
+
+<p align="center">
+  <img src="docs/readme/skyboxes.jpg" alt="Front face of 33 skyboxes, from bluesky to zp_riverside" width="100%">
+</p>
 
 ## Limitations
 
