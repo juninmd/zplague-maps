@@ -109,6 +109,11 @@ class MapReportTest(unittest.TestCase):
         self.assertEqual(self.run_cli("--check")[0], 0)
         self.assertIn("| `zm_Demo` |", (self.root / "docs/MAPS.md").read_text())
 
+    def test_complete_lists_only_complete_maps_one_per_line(self):
+        self.put("maps/zm_Complete.bsp", bsp('{"classname" "worldspawn"}', {}))
+        self.put("maps/zm_Other.bsp", bsp('{"classname" "worldspawn"}', {}))
+        self.assertEqual(self.run_cli("--complete"), (0, "zm_Complete\nzm_Other\n"))
+
     def test_unknown_map_and_broken_bsp(self):
         self.assertEqual(self.run_cli("--map", "nope")[0], 2)
         with self.assertRaises(ValueError):
