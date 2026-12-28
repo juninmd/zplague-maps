@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Server-side content pack (maps, WADs, models, sounds, sprites, skyboxes) for a Counter-Strike 1.6 Zombie Plague 5.0 server. No code, no build step.
+Server-side content pack (maps, WADs, models, sounds, sprites, skyboxes) for a Counter-Strike 1.6 Zombie Plague 5.0 server. No build step; `scripts/` has two small Python checks.
 
 ## Stack
 
@@ -9,7 +9,11 @@ Server-side content pack (maps, WADs, models, sounds, sprites, skyboxes) for a C
 
 ## Commands
 
-- Setup, dev, build, test, lint, typecheck: none. There is no local script and no map compile step.
+- No setup and no map compile step. The scripts use only the Python standard library:
+  - `python3 scripts/map_report.py`: what each map asks for and the pack does not have (`--map NAME`, `--complete`, `--fix`, `--write`, `--check`)
+  - `python3 scripts/validate_assets.py`: case errors in paths and `.res` files
+  - `python3 -m unittest discover -s scripts`: tests for the report
+- After adding or removing a map: run `python3 scripts/map_report.py --write` and commit `docs/MAPS.md`
 - CI (`.github/workflows/`):
   - `validate.yml`: pull request and push to `master`
   - `security.yml`: push to `master`, weekly schedule, manual
@@ -24,13 +28,13 @@ Server-side content pack (maps, WADs, models, sounds, sprites, skyboxes) for a C
   - `overviews/`: radar images and scripts
   - `*.wad`: shared and per-map WADs
 - `meus_plugins_organizados/07-Resources/maps/`: archive area with `.rar` files and extracted copies, not a clean source tree
-- `docs/readme/`: README images
+- `docs/readme/`: README images. `docs/MAPS.md`: generated map catalog, do not edit by hand
 - `README.md`: installation and inventory. `backlog.md`: research snapshot of missing popular maps
 
 ## Conventions
 
 - Default branch: `master`.
-- Keep the layout the server expects. Do not move assets: some maps ship models and sounds flat in `cstrike/maps/`, and the map refers to them by name.
+- Keep the layout the server expects. Do not move assets by hand: `map_report.py --map NAME` shows the exact path a map asks for, and `--fix` copies loose files there.
 - Do not add server configs, plugins, `mapcycle.txt` or AMX Mod X files. They come from the server setup, out of scope for this pack.
 - Mixed-case filenames exist (for example `zm_LUZ.bsp`, `Zm_Ice_Abyss.bsp`). Linux servers are case-sensitive; keep exact names.
 
